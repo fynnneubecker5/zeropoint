@@ -1,0 +1,17 @@
+# Render blueprint for the ZEROPOINT multiplayer server.
+# Render reads this file automatically when you create a "Blueprint" service
+# from this repository — no settings to fill in.
+services:
+  - type: web
+    name: zeropoint-relay
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/relay.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Only the game's own origin may open a socket. Remove this to allow any.
+      - key: ALLOWED_ORIGINS
+        value: https://zeropoint.freebuff.site
